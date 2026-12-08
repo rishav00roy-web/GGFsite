@@ -71,7 +71,7 @@ export default function Storyboard() {
   return (
     <section ref={wrap} id="how" className="relative overflow-hidden bg-bg-2 py-[clamp(90px,10vw,130px)] min-[900px]:py-[104px] min-[900px]:flex min-[900px]:min-h-[100dvh] min-[900px]:flex-col min-[900px]:justify-center">
       <div className="wrap w-full">
-        <h2 className="display max-w-[22ch] text-[clamp(36px,4vw,60px)]">
+        <h2 className="display rv max-w-[22ch] text-[clamp(36px,4vw,60px)]">
           From a producer&rsquo;s film to a village screen.
         </h2>
       </div>
@@ -81,7 +81,7 @@ export default function Storyboard() {
         style={{ paddingLeft: "max(var(--pad), calc((100vw - var(--max)) / 2 + var(--pad)))" }}
       >
         {frames.map((f) => (
-          <article key={f.n} className="sb-frame w-full min-[900px]:w-[min(36vw,50vh,560px)]">
+          <article key={f.n} className="sb-frame rv w-full min-[900px]:w-[min(36vw,50vh,560px)]">
             <div className="art-frame vignette relative aspect-[3/2] w-full">
               <img {...art(`${f.art}-wash`)} sizes="(min-width: 900px) 560px, 100vw" width={1120} height={747} alt="" aria-hidden="true" className="sb-wash absolute inset-0 h-full w-full" loading="lazy" decoding="async" />
               <img {...art(`${f.art}-ink`)} sizes="(min-width: 900px) 560px, 100vw" width={1120} height={747} alt={f.alt} className="sb-ink absolute inset-0 h-full w-full" loading="lazy" decoding="async" />

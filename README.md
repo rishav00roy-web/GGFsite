@@ -65,10 +65,10 @@ node path/to/hallmark/skills/hallmark/scripts/sloplint.mjs --url http://localhos
 
 ## Motion
 
-- Hero: ink brush reveal, then the beam, once on load. It does not pin or fade on scroll
-- Inner page drawings paint once on load; drawings further down are simply there
-- Storyboard: the one scroll moment, a pinned horizontal pan on desktop (a plain stack on phones)
-- No fade-in on scroll for sections
+- Hero: ink brush reveal, then the beam; on scroll the headline drifts up and the projector eases back (no pin; the copy only fades once the hero is mostly gone)
+- Drawings: brushed in left to right as they scroll in (inner page header drawings paint on load)
+- Storyboard: pinned horizontal pan on desktop (a plain stack on phones)
+- Sections rise in as they enter view; the statement brightens line by line like credits
 - Everything respects `prefers-reduced-motion` (finished drawings shown, no pinning)
 
 ## Images

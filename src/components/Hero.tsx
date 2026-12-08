@@ -3,16 +3,18 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap } from "gsap";
+import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import InkReveal from "./InkReveal";
 import { art } from "@/lib/art";
 
-gsap.registerPlugin(useGSAP);
+gsap.registerPlugin(ScrollTrigger, useGSAP);
 
 /**
  * Home hero. The projector draws itself in ink; when the last stroke lands, the gold
- * beam is painted outwards from the lens. It enters once on load and then stays put:
- * no pinning or fading on scroll, so the headline is always at full strength.
+ * beam is painted outwards from the lens. As you scroll away the headline drifts up
+ * faster than the page and the projector eases back. No pinning (no empty screen), and the
+ * copy only starts to fade once the hero is more than half gone, so it reads at full strength.
  * On phones the drawing sits under the copy instead of behind it.
  */
 export default function Hero() {
@@ -35,6 +37,13 @@ export default function Hero() {
         gsap.from(".hero-line", { yPercent: 110, duration: 1.4, ease: "expo.out", stagger: 0.12, delay: 0.2 });
         gsap.from(".hero-fade", { opacity: 0, y: 20, duration: 1.2, ease: "expo.out", stagger: 0.1, delay: 0.7 });
         gsap.set(".hero-beam", { "--beam": "0%" });
+
+        // Scroll-out parallax: transforms and opacity only, scrubbed to the hero leaving the screen.
+        gsap
+          .timeline({ scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: 0.8 } })
+          .to(".hero-copy", { yPercent: -22, ease: "none", duration: 1 }, 0)
+          .to(".hero-copy", { opacity: 0, ease: "power1.in", duration: 0.45 }, 0.55)
+          .to(".hero-art", { scale: 0.94, xPercent: 3, yPercent: 6, ease: "none", duration: 1 }, 0);
       });
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(".hero-beam", { "--beam": "120%" });

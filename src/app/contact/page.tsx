@@ -17,7 +17,7 @@ export default function ContactPage() {
         art={{ src: "/art/vignette-about.webp", alt: "Ink sketch of the Brahmaputra winding past village huts and palms, a country boat on the water" }}
       />
       <section className="wrap grid gap-20 pb-32 pt-16 min-[900px]:pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-        <aside className="space-y-10">
+        <aside className="rv space-y-10">
           <h2 className="display text-[clamp(40px,3.6vw,56px)]">Find us</h2>
           <div>
             <h3 className="text-[15px] font-semibold">Address</h3>
@@ -42,7 +42,7 @@ export default function ContactPage() {
             Open in Google Maps
           </a>
         </aside>
-        <div>
+        <div className="rv">
           <EnquiryForm
             fields={[
               { name: "name", label: "Your name", required: true, autoComplete: "name" },

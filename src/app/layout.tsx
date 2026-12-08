@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Cormorant_Garamond, Manrope } from "next/font/google";
 import SiteHeader from "@/components/SiteHeader";
 import SiteFooter from "@/components/SiteFooter";
+import MotionProvider from "@/components/MotionProvider";
 import "./globals.css";
 
 const cormorant = Cormorant_Garamond({
@@ -39,9 +40,11 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           // Lets CSS hide reveal-on-scroll content only when JavaScript is running.
           dangerouslySetInnerHTML={{ __html: "document.documentElement.classList.add('js')" }}
         />
-        <SiteHeader />
-        <main>{children}</main>
-        <SiteFooter />
+        <MotionProvider>
+          <SiteHeader />
+          <main>{children}</main>
+          <SiteFooter />
+        </MotionProvider>
       </body>
     </html>
   );
