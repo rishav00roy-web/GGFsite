@@ -8,22 +8,22 @@ export const metadata: Metadata = {
 };
 
 const model = [
-  ["Rights", "GGF obtains authorised rural distribution and public exhibition rights from film producers and distributors."],
-  ["Partners", "We give screening access to local partners: SHGs, JLGs, youth, social and cultural organisations."],
-  ["Shows", "Partners organise screenings in panchayat auditoriums, community halls and other approved venues, on a per-show or per-day agreement."],
-  ["Revenue", "Ticket sales, local business and pre-screening advertisements, special screenings and community events."],
+  ["Rights", "GGF gets authorised rural distribution and exhibition rights from producers and distributors."],
+  ["Partners", "Local groups such as SHGs, JLGs and youth or cultural organisations get screening access."],
+  ["Shows", "Partners run shows in panchayat auditoriums and community halls, per show or per day."],
+  ["Revenue", "Tickets, local advertising before the film, and special screenings."],
 ];
 
 export default function AboutPage() {
   return (
     <>
       <PageHead
-        label="About GGF"
-        title={<>Cinema is not just <em>for cities.</em></>}
+        title="Cinema is not just for cities."
         intro="GGF Media & Entertainment is a rural-focused film distribution and exhibition network. We are starting in Assam, with one aim: make cinema accessible to every village."
+        art={{ src: "/art/vignette-about.webp", alt: "Ink sketch of the Brahmaputra winding past village huts and palms, a country boat on the water" }}
       />
-      <section className="wrap pb-32">
-        <h2 className="rv text-[13px] font-semibold">How the model works</h2>
+      <section className="wrap pb-32 pt-[120px]">
+        <h2 className="display rv text-[clamp(36px,4vw,60px)]">How the model works</h2>
         <div className="mt-8 grid gap-x-16 md:grid-cols-2">
           {model.map(([t, b]) => (
             <div key={t} className="rv border-t border-line py-10">
@@ -37,7 +37,7 @@ export default function AboutPage() {
         </p>
         <div className="rv mt-20 flex flex-wrap gap-8">
           <Link href="/partner" className="btn">Become a partner</Link>
-          <Link href="/producers" className="link self-center">Producer enquiries <span aria-hidden="true">&rarr;</span></Link>
+          <Link href="/producers" className="link self-center">Send a producer enquiry</Link>
         </div>
       </section>
     </>

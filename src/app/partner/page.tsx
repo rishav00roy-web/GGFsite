@@ -33,15 +33,16 @@ export default function PartnerPage() {
   return (
     <>
       <PageHead
-        label="Become a partner"
-        title={<>Start your own <em>village cinema.</em></>}
-        intro="Individuals and community organisations can become authorised GGF screening partners. Tell us about your group and your venue, and we will get in touch."
+        title="Start your own village cinema."
+        intro="Groups and individuals can become authorised GGF screening partners. Tell us about your group and your venue, and we will call you."
+        art={{ src: "/art/vignette-partner.webp", alt: "Ink sketch of an empty hall with folding chairs, film cans and a small projector, light from the doorway" }}
       />
-      <section className="wrap grid gap-20 pb-32 lg:grid-cols-[4fr_7fr]">
+      <section className="wrap grid gap-20 pb-32 pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <aside className="space-y-10">
+          <h2 className="display rv text-[clamp(40px,3.6vw,56px)]">What partners get</h2>
           {benefits.map(([t, b]) => (
             <div key={t} className="rv border-t border-line pt-6">
-              <h2 className="display text-[28px] font-medium">{t}</h2>
+              <h3 className="display text-[28px] font-medium">{t}</h3>
               <p className="mt-2 text-ink-2">{b}</p>
             </div>
           ))}
@@ -51,8 +52,7 @@ export default function PartnerPage() {
           <EnquiryForm
             fields={fields}
             submitLabel="Submit application"
-            successTitle="Thank you. Your application is in."
-            successBody="Our team will review it and call you on the number you gave us."
+            subject="Partner application"
           />
         </div>
       </section>

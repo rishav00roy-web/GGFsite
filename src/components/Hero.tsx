@@ -52,11 +52,11 @@ export default function Hero() {
   return (
     <section ref={root} className="relative -mt-[96px] min-h-[100dvh] overflow-hidden">
       <div className="hero-art absolute origin-right">
-        <img src="/art/projector-beam.png" alt="" aria-hidden="true" className="hero-beam plate-cover" />
+        <img src="/art/projector-beam.webp" alt="" aria-hidden="true" className="hero-beam plate-cover" />
         <InkReveal
-          ink="/art/projector-ink.png"
-          wash="/art/projector-wash.png"
-          arrival="/art/projector-arrival.png"
+          ink="/art/projector-ink.webp"
+          wash="/art/projector-wash.webp"
+          arrival="/art/projector-arrival.webp"
           width={2400}
           height={1500}
           alt="An ink drawing of a vintage 35mm film projector, its lens throwing a beam of golden light"
@@ -64,20 +64,19 @@ export default function Hero() {
           onDone={() => paintBeam.current()}
         />
       </div>
-      <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(11,10,9,.75)_0%,rgba(11,10,9,.2)_45%,rgba(11,10,9,0)_60%),linear-gradient(180deg,rgba(11,10,9,0)_70%,var(--bg)_100%)]" />
+      <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="hero-copy wrap relative z-10 flex min-h-[100dvh] flex-col justify-start pb-[12vh] pt-[132px] min-[900px]:justify-center min-[900px]:pt-[150px]">
-        <p className="label hero-fade">GGF Rural Cinema Network, Assam</p>
-        <h1 className="display mt-7 text-[clamp(50px,6.4vw,96px)]">
+      <div className="hero-copy wrap relative z-10 flex min-h-[100dvh] flex-col justify-start pb-12 pt-[132px] min-[900px]:justify-center min-[900px]:pb-6 min-[900px]:pt-[236px]">
+        <h1 className="display text-[clamp(52px,6.9vw,104px)]">
           <span className="block overflow-hidden pb-2"><span className="hero-line block">Cinema beyond cities.</span></span>
-          <span className="block overflow-hidden pb-3"><span className="hero-line block italic">For every village.</span></span>
+          <span className="block overflow-hidden pb-3"><span className="hero-line block">For every village.</span></span>
         </h1>
-        <p className="hero-fade mt-6 max-w-[32ch] text-lg text-ink-2">
-          We license films from producers and screen them in community halls across Assam, run by local partners.
+        <p className="hero-fade mt-8 max-w-[30ch] text-xl text-ink-2">
+          Licensed films, screened in village halls across Assam by local partners.
         </p>
-        <div className="hero-fade mt-10 flex flex-wrap items-center gap-8">
+        <div className="hero-fade mt-12 flex flex-wrap items-center gap-8">
           <Link href="/partner" className="btn pointer-events-auto">Become a partner</Link>
-          <Link href="/#how" className="link pointer-events-auto">How it works <span aria-hidden="true">&rarr;</span></Link>
+          <Link href="/#how" className="link pointer-events-auto">See how it works</Link>
         </div>
       </div>
     </section>

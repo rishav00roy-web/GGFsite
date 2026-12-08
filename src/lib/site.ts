@@ -26,3 +26,5 @@ export const partnerTypes = [
   "Cooperative",
   "Other local organisation",
 ];
+
+export const mapsUrl = "https://www.google.com/maps/search/?api=1&query=Pulibor%2C%20Jorhat%2C%20Assam%20785007";

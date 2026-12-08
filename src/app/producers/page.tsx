@@ -26,13 +26,13 @@ export default function ProducersPage() {
   return (
     <>
       <PageHead
-        label="For producers"
-        title={<>Take your film to <em className="gold">rural Assam.</em></>}
+        title="Take your film to rural Assam."
         intro="GGF gives films an additional exhibition and distribution channel: screenings in village halls and public venues, run by local partners, for audiences far from city cinemas."
+        art={{ src: "/art/vignette-producers.webp", alt: "Ink sketch of a vintage film camera on a tripod beside a director's chair and a film reel" }}
       />
-      <section className="wrap grid gap-20 pb-32 lg:grid-cols-[4fr_7fr]">
+      <section className="wrap grid gap-20 pb-32 pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <aside>
-          <h2 className="rv text-[13px] font-semibold">What we offer</h2>
+          <h2 className="display rv text-[clamp(40px,3.6vw,56px)]">What we offer</h2>
           <ul className="mt-6">
             {services.map((s) => (
               <li key={s} className="rv display border-t border-line py-4 text-[26px]">{s}</li>
@@ -43,8 +43,7 @@ export default function ProducersPage() {
           <EnquiryForm
             fields={fields}
             submitLabel="Send enquiry"
-            successTitle="Thank you for reaching out."
-            successBody="We will look at your film and reply by email."
+            subject="Producer enquiry"
           />
         </div>
       </section>

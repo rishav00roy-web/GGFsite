@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { site } from "@/lib/site";
 
 export type Field = {
   name: string;
@@ -16,21 +17,21 @@ export type Field = {
 type Props = {
   fields: Field[];
   submitLabel: string;
-  successTitle: string;
-  successBody: string;
+  /** Subject line of the email the form prepares. */
+  subject: string;
 };
 
 const mobileOk = (v: string) => v.replace(/[^\d]/g, "").length >= 10;
 const emailOk = (v: string) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
 
 /**
- * Generic enquiry form with inline validation. Frontend only for now: submissions are
- * not stored or sent anywhere yet (the backend comes in the next phase), and the
- * success message says so honestly.
+ * Enquiry form with inline validation. There is no backend yet, so a valid form does not
+ * pretend to send: it opens the visitor's email app with everything they typed, addressed
+ * to GGF, and says so plainly. When the backend exists, replace `openEmail` with a POST.
  */
-export default function EnquiryForm({ fields, submitLabel, successTitle, successBody }: Props) {
+export default function EnquiryForm({ fields, submitLabel, subject }: Props) {
   const [errors, setErrors] = useState<Record<string, string>>({});
-  const [sent, setSent] = useState(false);
+  const [opened, setOpened] = useState(false);
 
   function onSubmit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
@@ -43,18 +44,15 @@ export default function EnquiryForm({ fields, submitLabel, successTitle, success
       else if (v && f.type === "tel" && !mobileOk(v)) next[f.name] = "Please enter a 10-digit mobile number.";
     }
     setErrors(next);
-    if (Object.keys(next).length === 0) setSent(true);
-    else document.getElementById(`f-${Object.keys(next)[0]}`)?.focus();
-  }
-
-  if (sent) {
-    return (
-      <div role="status" className="border-t border-line pt-10">
-        <p className="display text-4xl">{successTitle}</p>
-        <p className="mt-4 max-w-[46ch] text-ink-2">{successBody}</p>
-        <p className="mt-6 text-sm text-ink-3">Preview build: this form is not connected yet, so nothing was sent.</p>
-      </div>
-    );
+    if (Object.keys(next).length) {
+      document.getElementById(`f-${Object.keys(next)[0]}`)?.focus();
+      return;
+    }
+    const body = fields
+      .map((f) => `${f.label}: ${String(data.get(f.name) ?? "").trim() || "-"}`)
+      .join("\n");
+    window.location.href = `mailto:${site.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    setOpened(true);
   }
 
   return (
@@ -97,10 +95,17 @@ export default function EnquiryForm({ fields, submitLabel, successTitle, success
           </div>
         );
       })}
-      <div className="sm:col-span-2">
-        <button type="submit" className="btn">
-          {submitLabel}
-        </button>
+      <div className="flex flex-col gap-4 sm:col-span-2">
+        <div>
+          <button type="submit" className="btn">
+            {submitLabel}
+          </button>
+        </div>
+        <p className="max-w-[52ch] text-sm text-ink-3" role="status">
+          {opened
+            ? `Your email app should now be open with this filled in. Press send there. If nothing opened, write to ${site.email}.`
+            : "This opens your email app with your answers filled in, ready to send to GGF."}
+        </p>
       </div>
     </form>
   );

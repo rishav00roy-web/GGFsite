@@ -6,25 +6,25 @@ export default function SiteFooter() {
     <footer className="pb-12 pt-28">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-          <p className="display max-w-[16ch] text-[30px] italic leading-tight">{site.tagline}</p>
+          <p className="display max-w-[20ch] text-[32px] leading-tight">{site.tagline}</p>
           <div>
-            <h2 className="mb-3.5 text-[13px] font-semibold">Visit</h2>
-            <ul className="text-[15px] leading-[1.9] text-ink-2">
+            <h2 className="mb-3.5 text-[15px] font-semibold">Visit</h2>
+            <ul className="whitespace-nowrap text-[15px] leading-[1.9] text-ink-2">
               {site.address.map((l) => (
                 <li key={l}>{l}</li>
               ))}
             </ul>
           </div>
           <div>
-            <h2 className="mb-3.5 text-[13px] font-semibold">Write</h2>
-            <ul className="text-[15px] leading-[1.9] text-ink-2">
+            <h2 className="mb-3.5 text-[15px] font-semibold">Write</h2>
+            <ul className="whitespace-nowrap text-[15px] leading-[1.9] text-ink-2">
               <li><a className="hover:text-ink" href={`mailto:${site.email}`}>{site.email}</a></li>
               <li><a className="hover:text-ink" href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></li>
             </ul>
           </div>
           <div>
-            <h2 className="mb-3.5 text-[13px] font-semibold">Explore</h2>
-            <ul className="text-[15px] leading-[1.9] text-ink-2">
+            <h2 className="mb-3.5 text-[15px] font-semibold">Explore</h2>
+            <ul className="whitespace-nowrap text-[15px] leading-[1.9] text-ink-2">
               <li><Link className="hover:text-ink" href="/partner">Become a partner</Link></li>
               <li><Link className="hover:text-ink" href="/producers">For producers</Link></li>
               <li><Link className="hover:text-ink" href="/screenings">Screenings</Link></li>

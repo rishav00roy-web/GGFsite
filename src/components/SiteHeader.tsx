@@ -47,8 +47,8 @@ export default function SiteHeader() {
     <header className="glass-nav" ref={ref}>
       <div className="flex h-16 items-center justify-between pl-6 pr-2.5">
         <Link href="/" className="flex items-baseline gap-3" aria-label="GGF Media & Entertainment, home">
-          <b className="display text-[28px] font-medium tracking-[0.04em]">GGF</b>
-          <span className="hidden text-[10.5px] uppercase tracking-[0.2em] text-ink-2 sm:inline">
+          <b className="display text-[28px] font-medium tracking-[0.02em]">GGF</b>
+          <span className="hidden text-sm text-ink-2 sm:inline">
             Media &amp; Entertainment
           </span>
         </Link>

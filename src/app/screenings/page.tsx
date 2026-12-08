@@ -11,15 +11,25 @@ export default function ScreeningsPage() {
   return (
     <>
       <PageHead
-        label="Screenings"
-        title={<>The first season is <em>coming soon.</em></>}
+        title="The first season is coming soon."
         intro="Shows will run every Friday, Saturday and Sunday to begin with, and expand to the whole week. Films, venues and times will appear here as soon as they are confirmed."
+        art={{
+          src: "/art/vignette-screenings.webp",
+          alt: "Ink sketch of a wooden notice board on an easel outside a village hall, a lantern beside it, the board reading Coming soon",
+          children: (
+            <span className="painted display" aria-hidden="true" style={{ left: "22%", top: "20.1%", width: "32.6%", height: "32.2%", fontSize: "7cqw", transform: "rotate(-1.2deg)" }}>
+              Coming
+              <br />
+              soon
+            </span>
+          ),
+        }}
       />
-      <section className="wrap pb-32">
+      <section className="wrap pb-32 pt-[120px]">
         <div className="rv grid border-y border-line md:grid-cols-3">
           {["Friday", "Saturday", "Sunday"].map((d, i) => (
             <div key={d} className={`border-line py-10 md:pr-6 ${i < 2 ? "border-b md:border-b-0 md:border-r" : ""} ${i > 0 ? "md:pl-10" : ""}`}>
-              <p className="display text-[clamp(44px,5vw,76px)] italic leading-none">{d}</p>
+              <p className="display text-[clamp(44px,5vw,76px)] leading-none">{d}</p>
               <p className="mt-4 text-sm text-ink-3">No shows published yet</p>
             </div>
           ))}
@@ -34,8 +44,7 @@ export default function ScreeningsPage() {
                 { name: "district", label: "District", required: true, wide: true },
               ]}
               submitLabel="Notify me"
-              successTitle="You are on the list."
-              successBody="We will message you on WhatsApp when screenings are announced in your district."
+              subject="Tell me about screenings"
             />
           </div>
         </div>

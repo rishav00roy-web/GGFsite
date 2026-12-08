@@ -1,21 +1,46 @@
+/* Hallmark · checked · custom: ink-on-black cinema, one gold accent (beam, primary action, light inside the drawings) · job: partner registration · type: Cormorant Garamond display, Manrope body · posture: restrained · surface: warm near-black paper · hero: Stage, projector bleeds off the right edge, copy left · nav: floating glass pill (liquidGL), wordmark left, links, partner action right · footer: tagline, visit, write, explore, legal row · signature: the projector draws itself in ink, then paints its beam · motion: brush reveal, beam paint, pinned storyboard, credits scrub, all off under reduced motion */
 @import "tailwindcss";
 
 /*
   GGF design tokens
-  One theme (dark, like a cinema). One accent: gold, used for the beam,
-  the primary button, small labels and a few italic words. Nothing else.
+  One theme (dark, like a cinema). One accent: gold, used for the beam, the primary
+  button and the light inside the drawings. Nothing else.
 */
 :root {
   --bg: #0b0a09;
   --bg-2: #12100e;
   --ink: #ece4d4;
   --ink-2: #a39c90;
-  --ink-3: #6e685f;
+  --ink-3: #807a70;
   --gold: #c9a961;
   --gold-hi: #dcbd76;
+  --gold-ink: #16130e;
   --line: rgba(236, 228, 212, 0.12);
+  --line-strong: rgba(236, 228, 212, 0.34);
+  --field-edge: rgba(236, 228, 212, 0.46);
+  --err: #e8a27c;
+  --glass: rgba(18, 16, 14, 0.55);
+  --glass-thin: rgba(18, 16, 14, 0.18);
+  --glass-hi: rgba(236, 228, 212, 0.08);
+  --shade: rgba(6, 5, 4, 0.4);
+  --mask: #0b0a09;
+  --paint: #2b2117;
+  --veil-strong: rgba(11, 10, 9, 0.78);
+  --veil-soft: rgba(11, 10, 9, 0.22);
+  --veil-none: rgba(11, 10, 9, 0);
+
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-7: 28px;
+  --space-8: 32px;
+  --space-section: clamp(120px, 15vw, 192px);
+
   --pad: clamp(20px, 5vw, 72px);
-  --max: 1320px;
+  --max: 1360px;
   --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
@@ -27,12 +52,14 @@
   --color-ink-3: var(--ink-3);
   --color-gold: var(--gold);
   --color-line: var(--line);
+  --color-paint: var(--paint);
   --font-serif: var(--font-cormorant);
   --font-sans: var(--font-manrope);
 }
 
 @layer base {
 * { box-sizing: border-box; }
+html, body { overflow-x: clip; }
 html { background: var(--bg); color-scheme: dark; }
 body {
   background: var(--bg);
@@ -42,14 +69,14 @@ body {
   line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
-::selection { background: var(--gold); color: #16130e; }
+::selection { background: var(--gold); color: var(--gold-ink); }
 img { display: block; max-width: 100%; }
-
+h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 }
 
 @layer components {
 .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
-.space { padding-block: clamp(110px, 15vw, 190px); }
+.space { padding-block: var(--space-section); }
 
 .display {
   font-family: var(--font-cormorant), Georgia, serif;
@@ -57,63 +84,58 @@ img { display: block; max-width: 100%; }
   letter-spacing: -0.012em;
   line-height: 1.04;
 }
-.display em { font-style: italic; }
-.gold { color: var(--gold); }
-.label {
-  font-size: 12px;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--gold);
-  font-weight: 500;
-}
 .muted { color: var(--ink-2); }
 
 /* Buttons and links */
 .btn {
-  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
-  height: 52px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer;
-  background: var(--gold); color: #16130e; font-weight: 600; font-size: 15px; white-space: nowrap;
-  transition: transform 0.35s var(--ease), background 0.3s;
+  display: inline-flex; align-items: center; justify-content: center; gap: var(--space-3);
+  height: 52px; padding: 0 var(--space-7); border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--gold); color: var(--gold-ink); font-weight: 600; font-size: 15px; white-space: nowrap;
+  transition: transform 0.35s var(--ease), background-color 0.3s;
 }
 .btn:hover { background: var(--gold-hi); transform: translateY(-2px); }
 .btn:active { transform: translateY(0) scale(0.98); }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
 .btn:focus-visible, .link:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
   outline: 2px solid var(--gold); outline-offset: 3px;
 }
-.btn-sm { height: 42px; padding: 0 20px; font-size: 14px; }
+.btn-sm { height: 44px; padding: 0 var(--space-5); font-size: 14px; }
 .link {
-  display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px;
-  padding-bottom: 4px; border-bottom: 1px solid rgba(236, 228, 212, 0.35);
-  transition: border-color 0.3s, gap 0.3s;
+  display: inline-flex; align-items: center; font-weight: 500; font-size: 15px; white-space: nowrap;
+  padding-bottom: var(--space-1); border-bottom: 1px solid var(--line-strong);
+  transition: border-color 0.3s, color 0.3s;
 }
-.link:hover { border-color: var(--gold); gap: 14px; }
+.link:hover { border-color: var(--gold); color: var(--ink); }
+.link:active { color: var(--gold); }
 
 /* Glass nav. liquidGL renders the refraction; this is the CSS fallback. */
 .glass-nav {
-  position: sticky; top: 16px; z-index: 50;
-  margin: 16px auto 0; width: min(1180px, calc(100% - 32px));
+  position: sticky; top: var(--space-4); z-index: 50;
+  margin: var(--space-4) auto 0; width: min(1200px, calc(100% - 32px));
   border-radius: 999px;
-  background: rgba(18, 16, 14, 0.55);
+  background: var(--glass);
   backdrop-filter: blur(14px) saturate(140%);
   -webkit-backdrop-filter: blur(14px) saturate(140%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 40px var(--shade);
 }
-.glass-nav.liquid-on { background: rgba(18, 16, 14, 0.18); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.glass-nav.liquid-on { background: var(--glass-thin); backdrop-filter: none; -webkit-backdrop-filter: none; }
 
 /* Forms */
-.field { display: flex; flex-direction: column; gap: 8px; }
-.field label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.field { display: flex; flex-direction: column; gap: var(--space-2); }
+.field label { font-size: 14px; color: var(--ink-2); font-weight: 500; }
 .field input, .field select, .field textarea {
-  background: transparent; border: 0; border-bottom: 1px solid rgba(236, 228, 212, 0.28);
-  color: var(--ink); font: inherit; font-size: 16px; padding: 10px 0 12px; border-radius: 0;
-  transition: border-color 0.3s;
+  background: transparent; border: 0; border-bottom: 1px solid var(--field-edge);
+  color: var(--ink); font: inherit; font-size: 16px; padding: var(--space-3) 0; border-radius: 0;
+  min-height: 48px; transition: border-color 0.3s;
 }
 .field select option { background: var(--bg-2); }
-.field textarea { resize: vertical; min-height: 110px; }
+.field textarea { resize: vertical; min-height: 112px; }
 .field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
 .field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
-.field .err { font-size: 13px; color: #e8a27c; }
-.field [aria-invalid="true"] { border-color: #e8a27c; }
+.field input:focus-visible, .field select:focus-visible, .field textarea:focus-visible { outline: 2px solid var(--gold); outline-offset: 4px; }
+.field input:disabled, .field select:disabled, .field textarea:disabled { opacity: 0.5; cursor: not-allowed; }
+.field .err { font-size: 14px; color: var(--err); }
+.field [aria-invalid="true"] { border-color: var(--err); }
 
 /* Reveal helpers: hidden only when JS + motion are available */
 .js .rv { opacity: 0; transform: translateY(26px); }
@@ -133,21 +155,38 @@ img { display: block; max-width: 100%; }
 .js .ink-reveal[data-phase="done"] canvas.plate { opacity: 0; }
 .hero-beam {
   --beam: 120%;
-  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 var(--beam), transparent calc(var(--beam) + 16%));
-  mask-image: linear-gradient(to left, #000 0%, #000 var(--beam), transparent calc(var(--beam) + 16%));
+  -webkit-mask-image: linear-gradient(to left, var(--mask) 0%, var(--mask) var(--beam), transparent calc(var(--beam) + 16%));
+  mask-image: linear-gradient(to left, var(--mask) 0%, var(--mask) var(--beam), transparent calc(var(--beam) + 16%));
 }
 .js .hero-beam { --beam: 0%; }
 @media (prefers-reduced-motion: reduce) { .js .hero-beam { --beam: 120%; } }
 /* The drawing sits right of the headline; the beam fades out under the copy. */
 .hero-art {
-  inset: 15% 0 2% 32%;
+  inset: 12% -2% 0 30%;
   --art-fit: contain; --art-pos: right center;
-  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
-  mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--mask) 30%);
+  mask-image: linear-gradient(to right, transparent 0%, var(--mask) 30%);
+}
+.hero-veil {
+  background:
+    linear-gradient(90deg, var(--veil-strong) 0%, var(--veil-soft) 42%, var(--veil-none) 58%),
+    linear-gradient(180deg, var(--veil-none) 72%, var(--bg) 100%);
 }
 @media (max-width: 900px) {
-  .hero-art { inset: auto 0 2% -10%; height: 40%; --art-pos: right bottom;
-    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%); mask-image: linear-gradient(to right, transparent 0%, #000 30%); }
+  .hero-art { inset: auto -4% 0 -8%; height: 46%; --art-pos: right bottom;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--mask) 26%); mask-image: linear-gradient(to right, transparent 0%, var(--mask) 26%); }
 }
 
+/* Drawings (storyboard frames and vignettes): a soft edge so no picture ends in a line */
+.vignette {
+  -webkit-mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, var(--mask) 74%, transparent 100%);
+  mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, var(--mask) 74%, transparent 100%);
+}
+.art-frame { container-type: inline-size; }
+/* Lettering painted on the drawings, set in code so the spelling is right */
+.painted {
+  position: absolute; display: grid; place-items: center; text-align: center;
+  font-family: var(--font-cormorant), Georgia, serif; font-weight: 500;
+  color: var(--paint); line-height: 1; pointer-events: none;
+}
 }
