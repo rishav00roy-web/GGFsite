@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import PageHead from "@/components/PageHead";
 import EnquiryForm from "@/components/EnquiryForm";
-import { site, mapsUrl } from "@/lib/site";
+import { site, mapsUrl, whatsappUrl } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contact",
@@ -16,8 +16,8 @@ export default function ContactPage() {
         intro="We are in Jorhat. Write about partnering, a film you want screened, or anything else."
         art={{ src: "/art/vignette-about.webp", alt: "Ink sketch of the Brahmaputra winding past village huts and palms, a country boat on the water" }}
       />
-      <section className="wrap grid gap-20 pb-32 pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
-        <aside className="rv space-y-10">
+      <section className="wrap grid gap-20 pb-32 pt-16 min-[900px]:pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+        <aside className="space-y-10">
           <h2 className="display text-[clamp(40px,3.6vw,56px)]">Find us</h2>
           <div>
             <h3 className="text-[15px] font-semibold">Address</h3>
@@ -27,10 +27,12 @@ export default function ContactPage() {
             <h3 className="text-[15px] font-semibold">Email</h3>
             <a className="link mt-3" href={`mailto:${site.email}`}>{site.email}</a>
           </div>
-          <div>
-            <h3 className="text-[15px] font-semibold">WhatsApp</h3>
-            <a className="link mt-3" href={site.whatsapp} target="_blank" rel="noreferrer">Message us on WhatsApp</a>
-          </div>
+          {whatsappUrl && (
+            <div>
+              <h3 className="text-[15px] font-semibold">WhatsApp</h3>
+              <a className="link mt-3" href={whatsappUrl} target="_blank" rel="noreferrer">Message us on WhatsApp</a>
+            </div>
+          )}
           <a
             className="link"
             href={mapsUrl}
@@ -40,7 +42,7 @@ export default function ContactPage() {
             Open in Google Maps
           </a>
         </aside>
-        <div className="rv">
+        <div>
           <EnquiryForm
             fields={[
               { name: "name", label: "Your name", required: true, autoComplete: "name" },

@@ -3,16 +3,17 @@
 import Link from "next/link";
 import { useRef } from "react";
 import { gsap } from "gsap";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { useGSAP } from "@gsap/react";
 import InkReveal from "./InkReveal";
+import { art } from "@/lib/art";
 
-gsap.registerPlugin(ScrollTrigger, useGSAP);
+gsap.registerPlugin(useGSAP);
 
 /**
  * Home hero. The projector draws itself in ink; when the last stroke lands, the gold
- * beam is painted outwards from the lens. On scroll the hero pins briefly: the headline
- * drifts up like rolling credits while the beam brightens and the projector eases back.
+ * beam is painted outwards from the lens. It enters once on load and then stays put:
+ * no pinning or fading on scroll, so the headline is always at full strength.
+ * On phones the drawing sits under the copy instead of behind it.
  */
 export default function Hero() {
   const root = useRef<HTMLElement>(null);
@@ -34,13 +35,6 @@ export default function Hero() {
         gsap.from(".hero-line", { yPercent: 110, duration: 1.4, ease: "expo.out", stagger: 0.12, delay: 0.2 });
         gsap.from(".hero-fade", { opacity: 0, y: 20, duration: 1.2, ease: "expo.out", stagger: 0.1, delay: 0.7 });
         gsap.set(".hero-beam", { "--beam": "0%" });
-
-        const tl = gsap.timeline({
-          scrollTrigger: { trigger: root.current, start: "top top", end: "+=70%", pin: true, scrub: 0.8 },
-        });
-        tl.to(".hero-copy", { yPercent: -18, opacity: 0.0, ease: "none" }, 0)
-          .to(".hero-art", { scale: 0.94, xPercent: 3, ease: "none" }, 0)
-          .fromTo(".hero-beam", { filter: "brightness(1)" }, { filter: "brightness(1.6)", ease: "none" }, 0);
       });
       mm.add("(prefers-reduced-motion: reduce)", () => {
         gsap.set(".hero-beam", { "--beam": "120%" });
@@ -50,12 +44,12 @@ export default function Hero() {
   );
 
   return (
-    <section ref={root} className="relative -mt-[96px] min-h-[100dvh] overflow-hidden">
-      <div className="hero-art absolute origin-right">
-        <img src="/art/projector-beam.webp" alt="" aria-hidden="true" className="hero-beam plate-cover" />
+    <section ref={root} data-hero className="relative -mt-[96px] flex min-h-[100svh] flex-col overflow-hidden">
+      <div className="hero-art order-last">
+        <img {...art("projector-beam")} sizes="(min-width: 900px) 75vw, 110vw" width={1800} height={1125} alt="" aria-hidden="true" className="hero-beam plate-cover" />
         <InkReveal
-          ink="/art/projector-ink.webp"
-          wash="/art/projector-wash.webp"
+          ink={art("projector-ink")}
+          wash={art("projector-wash")}
           arrival="/art/projector-arrival.webp"
           width={2400}
           height={1500}
@@ -66,15 +60,15 @@ export default function Hero() {
       </div>
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
 
-      <div className="hero-copy wrap relative z-10 flex min-h-[100dvh] flex-col justify-start pb-12 pt-[132px] min-[900px]:justify-center min-[900px]:pb-6 min-[900px]:pt-[236px]">
-        <h1 className="display text-[clamp(52px,6.9vw,104px)]">
+      <div className="hero-copy wrap relative z-10 flex w-full flex-col pt-[124px] min-[900px]:min-h-[100svh] min-[900px]:justify-center min-[900px]:pb-6 min-[900px]:pt-[236px]">
+        <h1 className="display text-[clamp(46px,6.9vw,104px)]">
           <span className="block overflow-hidden pb-2"><span className="hero-line block">Cinema beyond cities.</span></span>
           <span className="block overflow-hidden pb-3"><span className="hero-line block">For every village.</span></span>
         </h1>
-        <p className="hero-fade mt-8 max-w-[30ch] text-xl text-ink-2">
+        <p className="hero-fade mt-6 max-w-[30ch] text-lg text-ink-2 min-[900px]:mt-8 min-[900px]:text-xl">
           Licensed films, screened in village halls across Assam by local partners.
         </p>
-        <div className="hero-fade mt-12 flex flex-wrap items-center gap-8">
+        <div className="hero-fade mt-9 flex flex-wrap items-center gap-x-8 gap-y-5 min-[900px]:mt-12">
           <Link href="/partner" className="btn pointer-events-auto">Become a partner</Link>
           <Link href="/#how" className="link pointer-events-auto">See how it works</Link>
         </div>

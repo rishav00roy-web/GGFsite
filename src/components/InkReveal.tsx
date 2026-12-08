@@ -3,9 +3,11 @@
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 
+type Source = { src: string; srcSet?: string };
+
 type Props = {
-  ink: string;
-  wash: string;
+  ink: Source;
+  wash: Source;
   arrival: string;
   width: number;
   height: number;
@@ -22,8 +24,13 @@ type Props = {
  * the canvas is swapped for the finished plates so the drawing stays sharp.
  * Reduced motion, no WebGL, or a failed asset: the finished drawing shows at once.
  */
+/** The hero drawing is about three quarters of the screen wide on desktop, full width on phones. */
+const SIZES = "(min-width: 900px) 75vw, 110vw";
+
 export default function InkReveal({ ink, wash, arrival, width, height, alt, className = "", onDone }: Props) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
+  const inkRef = useRef<HTMLImageElement>(null);
+  const washRef = useRef<HTMLImageElement>(null);
   const [phase, setPhase] = useState<"idle" | "painting" | "done">("idle");
   const doneRef = useRef(onDone);
   useEffect(() => {
@@ -37,6 +44,11 @@ export default function InkReveal({ ink, wash, arrival, width, height, alt, clas
       doneRef.current?.();
     };
     if (!canvas || window.matchMedia("(prefers-reduced-motion: reduce)").matches) return finish();
+    // Phones show the drawing much smaller: paint at a lower resolution there.
+    if (window.innerWidth < 900) {
+      canvas.width = 1000;
+      canvas.height = Math.round((1000 * height) / width);
+    }
     const gl = canvas.getContext("webgl", { premultipliedAlpha: true, alpha: true, antialias: false });
     if (!gl) return finish();
 
@@ -74,7 +86,8 @@ export default function InkReveal({ ink, wash, arrival, width, height, alt, clas
       return s;
     };
 
-    Promise.all([load(ink), load(wash), load(arrival)])
+    // Paint with the same files the plates picked from srcset (the phone size on phones).
+    Promise.all([load(inkRef.current?.currentSrc || ink.src), load(washRef.current?.currentSrc || wash.src), load(arrival)])
       .then(([iInk, iWash, iArr]) => {
         if (killed) return;
         const prog = gl.createProgram()!;
@@ -128,13 +141,13 @@ export default function InkReveal({ ink, wash, arrival, width, height, alt, clas
       killed = true;
       tween?.kill();
     };
-  }, [ink, wash, arrival]);
+  }, [ink.src, wash.src, arrival]);
 
   return (
     <div className={`ink-reveal ${className}`} data-phase={phase}>
       {/* Finished plates: visible before JS, with reduced motion, and after the last stroke. */}
-      <img src={wash} alt="" width={width} height={height} className="plate" aria-hidden="true" />
-      <img src={ink} alt={alt} width={width} height={height} className="plate" />
+      <img ref={washRef} {...wash} sizes={SIZES} alt="" width={width} height={height} className="plate" aria-hidden="true" fetchPriority="high" />
+      <img ref={inkRef} {...ink} sizes={SIZES} alt={alt} width={width} height={height} className="plate" fetchPriority="high" />
       <canvas ref={canvasRef} width={Math.round(width * 0.75)} height={Math.round(height * 0.75)} className="plate" aria-hidden="true" />
     </div>
   );

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { site } from "@/lib/site";
+import { site, whatsappUrl } from "@/lib/site";
 
 export default function SiteFooter() {
   return (
@@ -22,7 +22,9 @@ export default function SiteFooter() {
             <h2 className="mb-3.5 text-[15px] font-semibold">Write</h2>
             <ul className="whitespace-nowrap text-[15px] leading-[1.9] text-ink-2">
               <li><a className="hover:text-ink" href={`mailto:${site.email}`}>{site.email}</a></li>
-              <li><a className="hover:text-ink" href={site.whatsapp} target="_blank" rel="noreferrer">WhatsApp</a></li>
+              {whatsappUrl && (
+                <li><a className="hover:text-ink" href={whatsappUrl} target="_blank" rel="noreferrer">WhatsApp</a></li>
+              )}
             </ul>
           </div>
           <div>
