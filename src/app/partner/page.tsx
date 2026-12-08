@@ -39,16 +39,16 @@ export default function PartnerPage() {
       />
       <section className="wrap grid gap-20 pb-32 pt-16 min-[900px]:pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <aside className="space-y-10">
-          <h2 className="display text-[clamp(40px,3.6vw,56px)]">What partners get</h2>
+          <h2 className="display rv text-[clamp(40px,3.6vw,56px)]">What partners get</h2>
           {benefits.map(([t, b]) => (
-            <div key={t} className="border-t border-line pt-6">
+            <div key={t} className="rv border-t border-line pt-6">
               <h3 className="display text-[28px] font-medium">{t}</h3>
               <p className="mt-2 text-ink-2">{b}</p>
             </div>
           ))}
-          <p className="text-sm text-ink-3">The commercial arrangement with each partner is set out in an individual agreement.</p>
+          <p className="rv text-sm text-ink-3">The commercial arrangement with each partner is set out in an individual agreement.</p>
         </aside>
-        <div>
+        <div className="rv">
           <EnquiryForm
             fields={fields}
             submitLabel="Submit application"

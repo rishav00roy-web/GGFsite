@@ -1,4 +1,4 @@
-/* Hallmark · checked · custom: ink-on-black cinema, one gold accent (beam, primary action, light inside the drawings) · job: partner registration · type: Cormorant Garamond display, Manrope body · posture: restrained · surface: warm near-black paper · hero: Stage, projector bleeds off the right edge, copy left · nav: floating blurred pill, logo left, links, partner action right once the hero is gone · footer: tagline, visit, write, explore, legal row · signature: the projector draws itself in ink, then paints its beam · motion: brush reveal and beam paint on load, one pinned storyboard, all off under reduced motion */
+/* Hallmark · checked · custom: ink-on-black cinema, one gold accent (beam, primary action, light inside the drawings) · job: partner registration · type: Cormorant Garamond display, Manrope body · posture: restrained · surface: warm near-black paper · hero: Stage, projector bleeds off the right edge, copy left · nav: floating blurred pill, logo left, links, partner action right once the hero is gone · footer: tagline, visit, write, explore, legal row · signature: the projector draws itself in ink, then paints its beam · motion: brush reveal and beam paint on load, hero parallax, section reveals, drawings brushed in on scroll, pinned storyboard, credits statement, all off under reduced motion */
 @import "tailwindcss";
 
 /*
@@ -141,6 +141,12 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 .field .err { font-size: 14px; color: var(--err); }
 .field [aria-invalid="true"] { border-color: var(--err); }
 
+/* Reveal helpers: hidden only when JS + motion are available */
+.js .rv { opacity: 0; transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) {
+  .js .rv { opacity: 1; transform: none; }
+}
+
 /* Ink drawing plates (hero projector) */
 .ink-reveal:not(.absolute) { position: relative; }
 .plate, .plate-cover {
@@ -160,6 +166,7 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .js .hero-beam { --beam: 120%; } }
 /* The drawing sits right of the headline; the beam fades out under the copy. */
 .hero-art {
+  will-change: transform; transform-origin: right center;
   position: absolute; inset: 12% -2% 0 30%;
   --art-fit: contain; --art-pos: right center;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--mask) 30%);

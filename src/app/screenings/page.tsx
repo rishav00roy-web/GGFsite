@@ -27,8 +27,8 @@ export default function ScreeningsPage() {
       />
       <section className="wrap pb-32 pt-16 min-[900px]:pt-[120px]">
         <div className="grid gap-16 lg:grid-cols-[4fr_7fr]">
-          <h2 className="display text-[clamp(32px,3.4vw,48px)]">Hear first when films come to your district.</h2>
-          <div>
+          <h2 className="display rv text-[clamp(32px,3.4vw,48px)]">Hear first when films come to your district.</h2>
+          <div className="rv">
             <EnquiryForm
               fields={[
                 { name: "name", label: "Your name", required: true, autoComplete: "name" },
