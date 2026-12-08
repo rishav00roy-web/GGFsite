@@ -1,36 +1,63 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# GGF Media & Entertainment: Rural Cinema Network
 
-## Getting Started
+Website for GGF's rural cinema network in Assam. *Bringing cinema to every village.*
 
-First, run the development server:
+This is the **frontend** (phase 1). Forms validate but are not connected yet; the backend, database
+and admin dashboard come next.
+
+## Stack
+
+- Next.js 16 (App Router, TypeScript), Tailwind CSS 4
+- GSAP + ScrollTrigger (`@gsap/react`) for scroll animation
+- [liquidGL](https://github.com/naughtyduk/liquidGL) for the liquid-glass nav (desktop; CSS blur fallback on phones)
+- Fonts: Cormorant Garamond (display) and Manrope (text) via `next/font`
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev     # http://localhost:3000
+npm run build   # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Pages
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+| Route | What it is |
+| --- | --- |
+| `/` | Home: ink projector hero, statement, storyboard "how it works", partner, screenings, producers |
+| `/partner` | Local cinema partner application (main conversion) |
+| `/producers` | Producer and distributor enquiry |
+| `/screenings` | Schedule, currently "first season coming soon" with a notify form |
+| `/about` | Mission and business model |
+| `/contact` | Contact details and form |
+| `/privacy`, `/terms` | Placeholders until the final texts are ready |
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+## Art direction
 
-## Learn More
+One dark theme, one gold accent (the projector beam, primary buttons, small labels). Big editorial
+type, lots of space, few sections. No real film posters, no invented statistics, partners or venues.
 
-To learn more about Next.js, take a look at the following resources:
+The illustrations are drawn in code (`art-source/*.py`, Python + Pillow + NumPy) and exported to
+`public/art/`:
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+- `projector-ink.png`, `projector-wash.png`: ink line and wash layers of the hero projector
+- `projector-arrival.png`: brush arrival map (when the brush reaches each pixel), used by
+  `src/components/InkReveal.tsx` to paint the ink first and the wash after, in brush passes
+  (technique from the *animate-ink-landscapes* skill)
+- `projector-beam.png`: the gold beam, painted outwards from the lens once the drawing is done
+- `story-*-ink.png` / `story-*-wash.png`: the four storyboard frames
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+Regenerate with `python3 art-source/projector.py public/art` (and `storyboard.py`).
 
-## Deploy on Vercel
+## Motion
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+- Hero: ink brush reveal, then the beam; on scroll the hero pins while the headline rolls away
+- Storyboard: pinned horizontal pan (`start: "top top"`, scrubbed), each frame's ink wipes in
+- Statement: lines brighten like rolling credits
+- Everything respects `prefers-reduced-motion` (finished drawings shown, no pinning)
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Before launch
+
+- Replace the WhatsApp link in `src/lib/site.ts`
+- Final privacy policy and terms
+- Connect forms to the backend

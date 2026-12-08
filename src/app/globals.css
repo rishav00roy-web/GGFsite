@@ -1,26 +1,153 @@
 @import "tailwindcss";
 
+/*
+  GGF design tokens
+  One theme (dark, like a cinema). One accent: gold, used for the beam,
+  the primary button, small labels and a few italic words. Nothing else.
+*/
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0b0a09;
+  --bg-2: #12100e;
+  --ink: #ece4d4;
+  --ink-2: #a39c90;
+  --ink-3: #6e685f;
+  --gold: #c9a961;
+  --gold-hi: #dcbd76;
+  --line: rgba(236, 228, 212, 0.12);
+  --pad: clamp(20px, 5vw, 72px);
+  --max: 1320px;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-2: var(--bg-2);
+  --color-ink: var(--ink);
+  --color-ink-2: var(--ink-2);
+  --color-ink-3: var(--ink-3);
+  --color-gold: var(--gold);
+  --color-line: var(--line);
+  --font-serif: var(--font-cormorant);
+  --font-sans: var(--font-manrope);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
+@layer base {
+* { box-sizing: border-box; }
+html { background: var(--bg); color-scheme: dark; }
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+}
+::selection { background: var(--gold); color: #16130e; }
+img { display: block; max-width: 100%; }
+
+}
+
+@layer components {
+.wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
+.space { padding-block: clamp(110px, 15vw, 190px); }
+
+.display {
+  font-family: var(--font-cormorant), Georgia, serif;
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  line-height: 1.04;
+}
+.display em { font-style: italic; }
+.gold { color: var(--gold); }
+.label {
+  font-size: 12px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: var(--gold);
+  font-weight: 500;
+}
+.muted { color: var(--ink-2); }
+
+/* Buttons and links */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 10px;
+  height: 52px; padding: 0 28px; border-radius: 999px; border: 0; cursor: pointer;
+  background: var(--gold); color: #16130e; font-weight: 600; font-size: 15px; white-space: nowrap;
+  transition: transform 0.35s var(--ease), background 0.3s;
+}
+.btn:hover { background: var(--gold-hi); transform: translateY(-2px); }
+.btn:active { transform: translateY(0) scale(0.98); }
+.btn:focus-visible, .link:focus-visible, a:focus-visible, button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--gold); outline-offset: 3px;
+}
+.btn-sm { height: 42px; padding: 0 20px; font-size: 14px; }
+.link {
+  display: inline-flex; align-items: center; gap: 10px; font-weight: 500; font-size: 15px;
+  padding-bottom: 4px; border-bottom: 1px solid rgba(236, 228, 212, 0.35);
+  transition: border-color 0.3s, gap 0.3s;
+}
+.link:hover { border-color: var(--gold); gap: 14px; }
+
+/* Glass nav. liquidGL renders the refraction; this is the CSS fallback. */
+.glass-nav {
+  position: sticky; top: 16px; z-index: 50;
+  margin: 16px auto 0; width: min(1180px, calc(100% - 32px));
+  border-radius: 999px;
+  background: rgba(18, 16, 14, 0.55);
+  backdrop-filter: blur(14px) saturate(140%);
+  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 10px 40px rgba(0, 0, 0, 0.35);
+}
+.glass-nav.liquid-on { background: rgba(18, 16, 14, 0.18); backdrop-filter: none; -webkit-backdrop-filter: none; }
+
+/* Forms */
+.field { display: flex; flex-direction: column; gap: 8px; }
+.field label { font-size: 13px; color: var(--ink-2); font-weight: 500; }
+.field input, .field select, .field textarea {
+  background: transparent; border: 0; border-bottom: 1px solid rgba(236, 228, 212, 0.28);
+  color: var(--ink); font: inherit; font-size: 16px; padding: 10px 0 12px; border-radius: 0;
+  transition: border-color 0.3s;
+}
+.field select option { background: var(--bg-2); }
+.field textarea { resize: vertical; min-height: 110px; }
+.field input::placeholder, .field textarea::placeholder { color: var(--ink-3); }
+.field input:focus, .field select:focus, .field textarea:focus { outline: none; border-color: var(--gold); }
+.field .err { font-size: 13px; color: #e8a27c; }
+.field [aria-invalid="true"] { border-color: #e8a27c; }
+
+/* Reveal helpers: hidden only when JS + motion are available */
+.js .rv { opacity: 0; transform: translateY(26px); }
+@media (prefers-reduced-motion: reduce) {
+  .js .rv { opacity: 1; transform: none; }
+}
+
+/* Ink drawing plates (hero projector) */
+.ink-reveal:not(.absolute) { position: relative; }
+.plate, .plate-cover {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: var(--art-fit, cover); object-position: var(--art-pos, 78% 50%);
+}
+.js .ink-reveal .plate { transition: opacity 0.6s; }
+.js .ink-reveal[data-phase="idle"] .plate,
+.js .ink-reveal[data-phase="painting"] img.plate,
+.js .ink-reveal[data-phase="done"] canvas.plate { opacity: 0; }
+.hero-beam {
+  --beam: 120%;
+  -webkit-mask-image: linear-gradient(to left, #000 0%, #000 var(--beam), transparent calc(var(--beam) + 16%));
+  mask-image: linear-gradient(to left, #000 0%, #000 var(--beam), transparent calc(var(--beam) + 16%));
+}
+.js .hero-beam { --beam: 0%; }
+@media (prefers-reduced-motion: reduce) { .js .hero-beam { --beam: 120%; } }
+/* The drawing sits right of the headline; the beam fades out under the copy. */
+.hero-art {
+  inset: 15% 0 2% 32%;
+  --art-fit: contain; --art-pos: right center;
+  -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+  mask-image: linear-gradient(to right, transparent 0%, #000 34%);
+}
+@media (max-width: 900px) {
+  .hero-art { inset: auto 0 2% -10%; height: 40%; --art-pos: right bottom;
+    -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 30%); mask-image: linear-gradient(to right, transparent 0%, #000 30%); }
+}
+
 }
