@@ -9,7 +9,6 @@ and admin dashboard come next.
 
 - Next.js 16 (App Router, TypeScript), Tailwind CSS 4
 - GSAP + ScrollTrigger (`@gsap/react`) for scroll animation
-- [liquidGL](https://github.com/naughtyduk/liquidGL) for the liquid-glass nav (desktop; CSS blur fallback on phones)
 - Fonts: Cormorant Garamond (display) and Manrope (text) via `next/font`
 
 ## Run it
@@ -66,13 +65,20 @@ node path/to/hallmark/skills/hallmark/scripts/sloplint.mjs --url http://localhos
 
 ## Motion
 
-- Hero: ink brush reveal, then the beam; on scroll the hero pins while the headline rolls away
-- Storyboard: pinned horizontal pan (`start: "top top"`, scrubbed), each frame's ink wipes in
-- Statement: lines brighten like rolling credits
+- Hero: ink brush reveal, then the beam, once on load. It does not pin or fade on scroll
+- Inner page drawings paint once on load; drawings further down are simply there
+- Storyboard: the one scroll moment, a pinned horizontal pan on desktop (a plain stack on phones)
+- No fade-in on scroll for sections
 - Everything respects `prefers-reduced-motion` (finished drawings shown, no pinning)
+
+## Images
+
+Each drawing in `public/art` has a full-size file and a phone-size copy (`*-800.webp`, or
+`projector-*-1000.webp` for the hero), picked through `srcset` (see `src/lib/art.ts`). If you
+regenerate the art with the scripts in `art-source/`, also re-create the phone copies.
 
 ## Before launch
 
-- Replace the WhatsApp link in `src/lib/site.ts`
+- Set `whatsappNumber` in `src/lib/site.ts` (the WhatsApp links stay hidden until then)
 - Final privacy policy and terms
 - Connect forms to the backend. Until then a valid form opens the visitor's email app with their answers, addressed to GGF (no fake "sent" message)

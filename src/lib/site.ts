@@ -6,9 +6,12 @@ export const site = {
   cin: "U72200AS2025NPL027736",
   email: "gokulgramaya@gmail.com",
   address: ["Near Pulibor, Jorhat", "Assam 785007, India"],
-  // TODO: replace with the real WhatsApp business number before launch.
-  whatsapp: "https://wa.me/",
+  // TODO: set the WhatsApp business number (digits only, with country code, e.g. "91XXXXXXXXXX").
+  // While it is empty the WhatsApp links are hidden instead of pointing nowhere.
+  whatsappNumber: "",
 };
+
+export const whatsappUrl = site.whatsappNumber ? `https://wa.me/${site.whatsappNumber}` : null;
 
 export const nav = [
   { href: "/about", label: "About" },

@@ -1,4 +1,4 @@
-/* Hallmark · checked · custom: ink-on-black cinema, one gold accent (beam, primary action, light inside the drawings) · job: partner registration · type: Cormorant Garamond display, Manrope body · posture: restrained · surface: warm near-black paper · hero: Stage, projector bleeds off the right edge, copy left · nav: floating glass pill (liquidGL), wordmark left, links, partner action right · footer: tagline, visit, write, explore, legal row · signature: the projector draws itself in ink, then paints its beam · motion: brush reveal, beam paint, pinned storyboard, credits scrub, all off under reduced motion */
+/* Hallmark · checked · custom: ink-on-black cinema, one gold accent (beam, primary action, light inside the drawings) · job: partner registration · type: Cormorant Garamond display, Manrope body · posture: restrained · surface: warm near-black paper · hero: Stage, projector bleeds off the right edge, copy left · nav: floating blurred pill, logo left, links, partner action right once the hero is gone · footer: tagline, visit, write, explore, legal row · signature: the projector draws itself in ink, then paints its beam · motion: brush reveal and beam paint on load, one pinned storyboard, all off under reduced motion */
 @import "tailwindcss";
 
 /*
@@ -19,8 +19,7 @@
   --line-strong: rgba(236, 228, 212, 0.34);
   --field-edge: rgba(236, 228, 212, 0.46);
   --err: #e8a27c;
-  --glass: rgba(18, 16, 14, 0.55);
-  --glass-thin: rgba(18, 16, 14, 0.18);
+  --glass: rgba(18, 16, 14, 0.82);
   --glass-hi: rgba(236, 228, 212, 0.08);
   --shade: rgba(6, 5, 4, 0.4);
   --mask: #0b0a09;
@@ -108,17 +107,22 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 .link:hover { border-color: var(--gold); color: var(--ink); }
 .link:active { color: var(--gold); }
 
-/* Glass nav. liquidGL renders the refraction; this is the CSS fallback. */
+/* Glass nav: a CSS backdrop blur (no WebGL, so nothing stale can show through it). */
 .glass-nav {
   position: sticky; top: var(--space-4); z-index: 50;
   margin: var(--space-4) auto 0; width: min(1200px, calc(100% - 32px));
   border-radius: 999px;
   background: var(--glass);
-  backdrop-filter: blur(14px) saturate(140%);
-  -webkit-backdrop-filter: blur(14px) saturate(140%);
+  backdrop-filter: blur(20px) saturate(140%);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 40px var(--shade);
 }
-.glass-nav.liquid-on { background: var(--glass-thin); backdrop-filter: none; -webkit-backdrop-filter: none; }
+.glass-nav[data-open] { border-radius: 28px; background: var(--bg-2); }
+.mobile-nav {
+  height: calc(100dvh - 2 * var(--space-4) - 64px);
+  overflow-y: auto; padding: var(--space-2) var(--space-6) var(--space-8);
+}
+.nav-cta { transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background-color 0.3s; }
+.nav-cta.is-hidden { opacity: 0; transform: translateY(-4px); pointer-events: none; }
 
 /* Forms */
 .field { display: flex; flex-direction: column; gap: var(--space-2); }
@@ -136,12 +140,6 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 .field input:disabled, .field select:disabled, .field textarea:disabled { opacity: 0.5; cursor: not-allowed; }
 .field .err { font-size: 14px; color: var(--err); }
 .field [aria-invalid="true"] { border-color: var(--err); }
-
-/* Reveal helpers: hidden only when JS + motion are available */
-.js .rv { opacity: 0; transform: translateY(26px); }
-@media (prefers-reduced-motion: reduce) {
-  .js .rv { opacity: 1; transform: none; }
-}
 
 /* Ink drawing plates (hero projector) */
 .ink-reveal:not(.absolute) { position: relative; }
@@ -162,7 +160,7 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
 @media (prefers-reduced-motion: reduce) { .js .hero-beam { --beam: 120%; } }
 /* The drawing sits right of the headline; the beam fades out under the copy. */
 .hero-art {
-  inset: 12% -2% 0 30%;
+  position: absolute; inset: 12% -2% 0 30%;
   --art-fit: contain; --art-pos: right center;
   -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--mask) 30%);
   mask-image: linear-gradient(to right, transparent 0%, var(--mask) 30%);
@@ -172,8 +170,9 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
     linear-gradient(90deg, var(--veil-strong) 0%, var(--veil-soft) 42%, var(--veil-none) 58%),
     linear-gradient(180deg, var(--veil-none) 72%, var(--bg) 100%);
 }
-@media (max-width: 900px) {
-  .hero-art { inset: auto -4% 0 -8%; height: 46%; --art-pos: right bottom;
+@media (max-width: 899.98px) {
+  /* Phones: the drawing sits below the copy, in the space left on the first screen. */
+  .hero-art { position: relative; inset: auto; flex: 1 1 auto; min-height: 260px; margin: 8px -4% 0 -8%; --art-pos: right bottom;
     -webkit-mask-image: linear-gradient(to right, transparent 0%, var(--mask) 26%); mask-image: linear-gradient(to right, transparent 0%, var(--mask) 26%); }
 }
 

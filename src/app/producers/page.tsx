@@ -30,16 +30,16 @@ export default function ProducersPage() {
         intro="GGF gives films an additional exhibition and distribution channel: screenings in village halls and public venues, run by local partners, for audiences far from city cinemas."
         art={{ src: "/art/vignette-producers.webp", alt: "Ink sketch of a vintage film camera on a tripod beside a director's chair and a film reel" }}
       />
-      <section className="wrap grid gap-20 pb-32 pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
+      <section className="wrap grid gap-20 pb-32 pt-16 min-[900px]:pt-[120px] lg:grid-cols-[minmax(0,4fr)_minmax(0,7fr)]">
         <aside>
-          <h2 className="display rv text-[clamp(40px,3.6vw,56px)]">What we offer</h2>
+          <h2 className="display text-[clamp(40px,3.6vw,56px)]">What we offer</h2>
           <ul className="mt-6">
             {services.map((s) => (
-              <li key={s} className="rv display border-t border-line py-4 text-[26px]">{s}</li>
+              <li key={s} className="display border-t border-line py-4 text-[26px]">{s}</li>
             ))}
           </ul>
         </aside>
-        <div className="rv">
+        <div>
           <EnquiryForm
             fields={fields}
             submitLabel="Send enquiry"
