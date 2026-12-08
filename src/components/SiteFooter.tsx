@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
-import Logo from "./Logo";
 
 export default function SiteFooter() {
   return (
@@ -8,7 +7,7 @@ export default function SiteFooter() {
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
           <div>
-            <Logo className="h-11 w-auto text-gold" title="GGF Media & Entertainment" />
+            <img src="/brand/ggf-emblem.webp" alt="GGF Media & Entertainment" width={900} height={656} loading="lazy" className="-ml-2 w-[240px]" />
             <p className="display mt-6 max-w-[20ch] text-[32px] leading-tight">{site.tagline}</p>
           </div>
           <div>
