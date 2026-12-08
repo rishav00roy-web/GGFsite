@@ -87,20 +87,22 @@ def rect(layer, x0, y0, x1, y1, **kw):
 
 
 def hatch(layer, poly, angle=45, gap=9, width=1.2, alpha=110, color=INK):
-    """Parallel hatching clipped to a polygon."""
-    m = Image.new("L", layer.im.size, 0)
-    ImageDraw.Draw(m).polygon([(x * SS, y * SS) for x, y in poly], fill=255)
-    tmp = Layer(layer.w, layer.h)
+    """Parallel hatching clipped to a polygon (drawn on a bbox-sized tile for speed)."""
     xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
-    cx, cy = np.mean(xs), np.mean(ys)
-    R = max(max(xs) - min(xs), max(ys) - min(ys))
+    x0, y0 = int(min(xs)) - 4, int(min(ys)) - 4
+    x1, y1 = int(max(xs)) + 4, int(max(ys)) + 4
+    tmp = Layer(x1 - x0, y1 - y0)
+    m = Image.new("L", tmp.im.size, 0)
+    ImageDraw.Draw(m).polygon([((x - x0) * SS, (y - y0) * SS) for x, y in poly], fill=255)
+    cx, cy = (x1 - x0) / 2, (y1 - y0) / 2
+    R = max(x1 - x0, y1 - y0)
     a = np.radians(angle)
     dvec = np.array([np.cos(a), np.sin(a)]); nvec = np.array([-dvec[1], dvec[0]])
     for o in np.arange(-R, R, gap):
         c = np.array([cx, cy]) + nvec * (o + rng.uniform(-1.5, 1.5))
         stroke(tmp, [tuple(c - dvec * R), tuple(c + dvec * R)], width=width, alpha=alpha, color=color, wobble=0.6, taper=0.1)
     tmp.im.putalpha(Image.fromarray(np.minimum(np.asarray(tmp.im.getchannel("A")), np.asarray(m))))
-    layer.im.alpha_composite(tmp.im)
+    layer.im.alpha_composite(tmp.im, (x0 * SS, y0 * SS))
 
 
 def fill(layer, poly, color, alpha):
@@ -157,3 +159,33 @@ def arrival_map(w, h, strokes, res=0.5, seed=5):
     best += r.normal(0, 0.004, best.shape).astype(np.float32)
     img = Image.fromarray((np.clip(best, 0, 1) * 255).astype(np.uint8)).resize((w, h), Image.BILINEAR)
     return img
+
+
+def ghost(layer, pts, width=3.0, alpha=255, **kw):
+    """Main pen line plus a faint re-stroke slightly off, like a sketch gone over twice."""
+    stroke(layer, pts, width=width, alpha=alpha, **kw)
+    p = np.asarray(pts, float) + rng.normal(0, 1.6, 2)
+    stroke(layer, p, width=max(0.8, width * 0.45), alpha=int(alpha * 0.35), wobble=1.8)
+
+
+def tone(layer, poly, c0, c1, alpha=255, vertical=True):
+    """Polygon filled with a soft two-colour gradient (top-to-bottom or left-to-right)."""
+    xs = [p[0] for p in poly]; ys = [p[1] for p in poly]
+    x0, x1, y0, y1 = int(min(xs)) - 2, int(max(xs)) + 2, int(min(ys)) - 2, int(max(ys)) + 2
+    w, h = (x1 - x0) * SS, (y1 - y0) * SS
+    m = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(m).polygon([((x - x0) * SS, (y - y0) * SS) for x, y in poly], fill=255)
+    if vertical:
+        t = np.repeat(np.linspace(0, 1, h)[:, None], w, 1)
+    else:
+        t = np.repeat(np.linspace(0, 1, w)[None, :], h, 0)
+    c0 = np.array(c0, np.float32); c1 = np.array(c1, np.float32)
+    rgb = c0 * (1 - t[..., None]) + c1 * t[..., None]
+    al = np.asarray(m).astype(np.float32) * (alpha / 255.0)
+    tile = Image.fromarray(np.dstack([rgb, al]).astype(np.uint8), "RGBA")
+    layer.im.alpha_composite(tile, (x0 * SS, y0 * SS))
+
+
+def crosshatch(layer, poly, angle=45, gap=9, width=1.1, alpha=100, passes=2):
+    for k in range(passes):
+        hatch(layer, poly, angle=angle + k * 62, gap=gap + k * 2, width=width, alpha=int(alpha * (1 - 0.25 * k)))
