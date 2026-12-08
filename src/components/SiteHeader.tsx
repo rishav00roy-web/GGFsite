@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { nav } from "@/lib/site";
+import Logo from "./Logo";
 
 /**
  * Floating pill nav. liquidGL turns it into refracting liquid glass (WebGPU/WebGL);
@@ -46,8 +47,8 @@ export default function SiteHeader() {
   return (
     <header className="glass-nav" ref={ref}>
       <div className="flex h-16 items-center justify-between pl-6 pr-2.5">
-        <Link href="/" className="flex items-baseline gap-3" aria-label="GGF Media & Entertainment, home">
-          <b className="display text-[28px] font-medium tracking-[0.02em]">GGF</b>
+        <Link href="/" className="flex items-center gap-3" aria-label="GGF Media & Entertainment, home">
+          <Logo className="h-[26px] w-auto text-gold" />
           <span className="hidden text-sm text-ink-2 sm:inline">
             Media &amp; Entertainment
           </span>

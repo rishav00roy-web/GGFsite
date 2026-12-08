@@ -3,6 +3,7 @@ export const site = {
   short: "GGF",
   project: "GGF Rural Cinema Network",
   tagline: "Bringing cinema to every village.",
+  cin: "U72200AS2025NPL027736",
   email: "gokulgramaya@gmail.com",
   address: ["Near Pulibor, Jorhat", "Assam 785007, India"],
   // TODO: replace with the real WhatsApp business number before launch.

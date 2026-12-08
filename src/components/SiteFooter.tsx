@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { site } from "@/lib/site";
+import Logo from "./Logo";
 
 export default function SiteFooter() {
   return (
     <footer className="pb-12 pt-28">
       <div className="wrap">
         <div className="grid gap-10 md:grid-cols-[2fr_1fr_1fr_1fr]">
-          <p className="display max-w-[20ch] text-[32px] leading-tight">{site.tagline}</p>
+          <div>
+            <Logo className="h-11 w-auto text-gold" title="GGF Media & Entertainment" />
+            <p className="display mt-6 max-w-[20ch] text-[32px] leading-tight">{site.tagline}</p>
+          </div>
           <div>
             <h2 className="mb-3.5 text-[15px] font-semibold">Visit</h2>
             <ul className="whitespace-nowrap text-[15px] leading-[1.9] text-ink-2">
@@ -33,7 +37,7 @@ export default function SiteFooter() {
           </div>
         </div>
         <div className="mt-28 flex flex-col justify-between gap-3 border-t border-line pt-7 text-[13px] text-ink-3 sm:flex-row">
-          <span>&copy; 2026 {site.name}</span>
+          <span>&copy; 2026 {site.name}. CIN {site.cin}</span>
           <span className="flex gap-6">
             <Link href="/privacy" className="hover:text-ink">Privacy</Link>
             <Link href="/terms" className="hover:text-ink">Terms</Link>
