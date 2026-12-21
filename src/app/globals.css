@@ -116,10 +116,16 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
   backdrop-filter: blur(20px) saturate(140%);
   box-shadow: inset 0 1px 0 var(--glass-hi), 0 10px 40px var(--shade);
 }
-.glass-nav[data-open] { border-radius: 28px; background: var(--bg-2); }
+.glass-nav[data-open] { border-radius: 28px 28px 0 0; background: var(--bg-2); }
+/* The open menu hangs below the bar as an overlay, so the header keeps its height and the
+   page underneath never shifts (a taller in-flow header made scroll anchoring move the page
+   and replayed the pinned storyboard). */
 .mobile-nav {
+  position: absolute; top: 100%; left: 0; right: 0;
   height: calc(100dvh - 2 * var(--space-4) - 64px);
-  overflow-y: auto; padding: var(--space-2) var(--space-6) var(--space-8);
+  overflow-y: auto; overscroll-behavior: contain; padding: var(--space-2) var(--space-6) var(--space-8);
+  background: var(--bg-2); border-radius: 0 0 28px 28px;
+  box-shadow: 0 30px 40px var(--shade);
 }
 .nav-cta { transition: opacity 0.35s var(--ease), transform 0.35s var(--ease), background-color 0.3s; }
 .nav-cta.is-hidden { opacity: 0; transform: translateY(-4px); pointer-events: none; }
@@ -189,6 +195,13 @@ h1, h2, h3 { overflow-wrap: break-word; min-width: 0; text-wrap: balance; }
   mask-image: radial-gradient(ellipse 90% 88% at 50% 50%, var(--mask) 74%, transparent 100%);
 }
 .art-frame { container-type: inline-size; }
+/* Brush pass: a soft-edged wipe, left to right. GSAP tweens --reveal from 0% to 116%; the
+   16% feather means the leading edge is a soft brush stroke, never a hard crop line. */
+.brush {
+  --reveal: 116%;
+  -webkit-mask-image: linear-gradient(90deg, var(--mask) 0%, var(--mask) calc(var(--reveal) - 16%), transparent var(--reveal));
+  mask-image: linear-gradient(90deg, var(--mask) 0%, var(--mask) calc(var(--reveal) - 16%), transparent var(--reveal));
+}
 /* Lettering painted on the drawings, set in code so the spelling is right */
 .painted {
   position: absolute; display: grid; place-items: center; text-align: center;

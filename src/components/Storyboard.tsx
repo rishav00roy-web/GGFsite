@@ -18,7 +18,7 @@ const frames = [
 /**
  * How it works, told as a storyboard. On desktop the section pins and the frames pan
  * horizontally with scroll (start: "top top", pin the wrapper, scrub the track); each
- * frame's ink wipes in as it reaches the centre. On phones it is a vertical stack.
+ * frame's ink is brushed in (soft-edged mask) as it reaches the centre. On phones it is a vertical stack.
  */
 export default function Storyboard() {
   const wrap = useRef<HTMLElement>(null);
@@ -39,23 +39,28 @@ export default function Storyboard() {
             end: () => `+=${distance()}`,
             pin: true,
             scrub: 1,
+            anticipatePin: 1,
             invalidateOnRefresh: true,
           },
         });
+        // The track stops with the last frame's right edge at 88% of the screen (12vw right
+        // padding), whatever the frame width. So each brush ends on the frame's right edge
+        // reaching 90% / 89%, which the last frame always gets to, instead of a left-edge
+        // position it may never reach (it used to stay half painted).
         gsap.utils.toArray<HTMLElement>(".sb-frame").forEach((f) => {
           gsap.fromTo(
             f.querySelector(".sb-ink"),
-            { clipPath: "inset(0 100% 0 0)" },
+            { "--reveal": "0%" },
             {
-              clipPath: "inset(0 0% 0 0)",
+              "--reveal": "116%",
               ease: "none",
-              scrollTrigger: { trigger: f, containerAnimation: pan, start: "left 85%", end: "left 30%", scrub: true },
+              scrollTrigger: { trigger: f, containerAnimation: pan, start: "left 92%", end: "right 90%", scrub: true },
             },
           );
           gsap.fromTo(
             f.querySelector(".sb-wash"),
             { opacity: 0 },
-            { opacity: 1, ease: "none", scrollTrigger: { trigger: f, containerAnimation: pan, start: "left 60%", end: "left 20%", scrub: true } },
+            { opacity: 1, ease: "none", scrollTrigger: { trigger: f, containerAnimation: pan, start: "left 80%", end: "right 89%", scrub: true } },
           );
         });
         gsap.to(".sb-progress", {
@@ -84,7 +89,7 @@ export default function Storyboard() {
           <article key={f.n} className="sb-frame rv w-full min-[900px]:w-[min(36vw,50vh,560px)]">
             <div className="art-frame vignette relative aspect-[3/2] w-full">
               <img {...art(`${f.art}-wash`)} sizes="(min-width: 900px) 560px, 100vw" width={1120} height={747} alt="" aria-hidden="true" className="sb-wash absolute inset-0 h-full w-full" loading="lazy" decoding="async" />
-              <img {...art(`${f.art}-ink`)} sizes="(min-width: 900px) 560px, 100vw" width={1120} height={747} alt={f.alt} className="sb-ink absolute inset-0 h-full w-full" loading="lazy" decoding="async" />
+              <img {...art(`${f.art}-ink`)} sizes="(min-width: 900px) 560px, 100vw" width={1120} height={747} alt={f.alt} className="sb-ink brush absolute inset-0 h-full w-full" loading="lazy" decoding="async" />
               {f.sign && (
                 <span className="sb-wash painted" aria-hidden="true" style={{ left: "55.2%", top: "42.4%", width: "9.7%", height: "5.1%", fontSize: "2.7cqw" }}>
                   CINEMA
