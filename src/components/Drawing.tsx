@@ -37,7 +37,7 @@ export default function Drawing({ src, alt, ratio, className = "", priority, chi
         const tl = priority
           ? gsap.timeline({ delay: 0.35, defaults: { duration: 1.8 } })
           : gsap.timeline({ scrollTrigger: { trigger: root.current, start: "top 88%", end: "top 35%", scrub: 0.6 } });
-        tl.fromTo(".dr-paint", { clipPath: "inset(0 100% 0 0)" }, { clipPath: "inset(0 0% 0 0)", ease: priority ? "power2.inOut" : "none" }, 0)
+        tl.fromTo(".dr-brush", { "--reveal": "0%" }, { "--reveal": "116%", ease: priority ? "power2.inOut" : "none" }, 0)
           .fromTo(".dr-paint", { scale: 1.06 }, { scale: 1, ease: priority ? "expo.out" : "none" }, 0);
       });
     },
@@ -46,6 +46,7 @@ export default function Drawing({ src, alt, ratio, className = "", priority, chi
   return (
     <div ref={root} className={`art-frame relative ${className}`} style={{ aspectRatio: String(ratio) }}>
       <div className="dr-paint vignette absolute inset-0">
+        <div className="dr-brush brush absolute inset-0">
         <img
           src={src}
           srcSet={srcSet}
@@ -59,6 +60,7 @@ export default function Drawing({ src, alt, ratio, className = "", priority, chi
           decoding="async"
         />
         {children}
+        </div>
       </div>
     </div>
   );

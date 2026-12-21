@@ -141,7 +141,7 @@ export default function InkReveal({ ink, wash, arrival, width, height, alt, clas
       killed = true;
       tween?.kill();
     };
-  }, [ink.src, wash.src, arrival]);
+  }, [ink.src, wash.src, arrival, width, height]);
 
   return (
     <div className={`ink-reveal ${className}`} data-phase={phase}>

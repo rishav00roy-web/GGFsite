@@ -70,9 +70,9 @@ export default function Hero() {
       <div className="hero-veil pointer-events-none absolute inset-0" aria-hidden="true" />
 
       <div className="hero-copy wrap relative z-10 flex w-full flex-col pt-[124px] min-[900px]:min-h-[100svh] min-[900px]:justify-center min-[900px]:pb-6 min-[900px]:pt-[236px]">
-        <h1 className="display text-[clamp(46px,6.9vw,104px)]">
-          <span className="block overflow-hidden pb-2"><span className="hero-line block">Cinema beyond cities.</span></span>
-          <span className="block overflow-hidden pb-3"><span className="hero-line block">For every village.</span></span>
+        <h1 className="display text-[clamp(38px,6.9vw,104px)] leading-[1.08]">
+          <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]"><span className="hero-line block">Cinema beyond cities.</span></span>
+          <span className="-mb-[0.14em] block overflow-hidden pb-[0.14em]"><span className="hero-line block">For every village.</span></span>
         </h1>
         <p className="hero-fade mt-6 max-w-[30ch] text-lg text-ink-2 min-[900px]:mt-8 min-[900px]:text-xl">
           Licensed films, screened in village halls across Assam by local partners.
